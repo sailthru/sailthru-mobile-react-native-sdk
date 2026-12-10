@@ -1,22 +1,26 @@
-# React Native : Marigold SDK
+# React Native : SailthruMobile SDK
 
-Wraps the native Marigold SDK for React Native apps.
+Wraps the native SailthruMobile SDK for React Native apps.
 
 > **Requires React Native 0.80+ with New Architecture enabled.** This SDK uses TurboModules and does not support the legacy architecture.
 
 ## Installation
 
-`npm install react-native-marigold --save`
+`npm install react-native-sailthru-mobile --save`
+
+```js
+import { MobileSdk, Sailthru, MessageStream, Cheetah } from "react-native-sailthru-mobile";
+```
 
 For iOS:
 
 1. Enable dynamic frameworks in your app's Podfile with `use_frameworks! :linkage => :dynamic`, then run `pod install` in the `ios` folder.
-2. Open the app's `.xcworkspace` in Xcode and add the Swift package `https://github.com/sailthru/sailthru-mobile-ios-sdk.git`. Select the exact version in `node_modules/react-native-marigold/ios/.marigold-ios-version`.
-3. Add both `Marigold` and `MarigoldExtension` products to the **app target** under **Frameworks, Libraries, and Embedded Content**, with **Embed & Sign** selected.
+2. Open the app's `.xcworkspace` in Xcode and add the Swift package `https://github.com/sailthru/sailthru-mobile-ios-sdk.git`. Select the exact version in `node_modules/react-native-sailthru-mobile/ios/.native-ios-version`.
+3. Add both `SailthruMobile` and `SailthruMobileExtension` products to the **app target** under **Frameworks, Libraries, and Embedded Content**, with **Embed & Sign** selected.
 
-The podspec's `spm_dependency` links these products to the wrapper, but React Native does not add them to the app target automatically. The app target needs them to link native Marigold calls and embed the dynamic frameworks.
+The podspec's `spm_dependency` links these products to the wrapper, but React Native does not add them to the app target automatically. The app target needs them to link native SailthruMobile calls and embed the dynamic frameworks.
 
-On Android, add our Maven URL to the repositories in the app-level `build.gradle`:
+On Android, use API 24 or higher and add our Maven URL to the repositories in the app-level `build.gradle`.
 
 ```
 maven {
@@ -30,21 +34,28 @@ You'll then need to call `startEngine` in the native SDKs when the application i
 ### iOS
 Objective-C
 ```objc
-#import <Marigold/Marigold.h>
+#import <SailthruMobile/SailthruMobile.h>
 
 - (BOOL)application:(UIApplication * )application didFinishLaunchingWithOptions:(NSDictionary * )launchOptions {
       ...
-      [[Marigold new] startEngine:SDK_KEY withAuthorizationOption:STMPushAuthorizationOptionProvisional]; // Obtain SDK key from your Marigold app settings
+      NSError *error = nil;
+      if (![[STMMobileSdk new] startEngine:SDK_KEY withAuthorizationOption:STMPushAuthorizationOptionProvisional error:&error]) {
+          // Handle SDK initialization failure.
+      }
       ...
 }
 ```
 Swift
 ```swift
-import Marigold
+import SailthruMobile
 
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     ...
-    Marigold().startEngine(SDK_KEY, withAuthorizationOption: .provisional) // Obtain SDK key from your Marigold app settings
+    do {
+        try STMMobileSdk().startEngine(SDK_KEY, with: .provisional)
+    } catch {
+        // Handle SDK initialization failure.
+    }
     ...
 }
 ```
@@ -52,7 +63,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 ### Android
 Java
 ```java
-import com.marigold.sdk.Marigold;
+import com.sailthru.mobile.sdk.MobileSdk;
 
 public class MainApplication extends Application implements ReactApplication {
 
@@ -60,7 +71,7 @@ public class MainApplication extends Application implements ReactApplication {
     public void onCreate() {
       super.onCreate();
       ...
-      new Marigold().startEngine(this, SDK_KEY); // Obtain SDK key from your Marigold app settings
+      new MobileSdk().startEngine(this, SDK_KEY); // Obtain SDK key from your SailthruMobile app settings
       ...
     }
 
@@ -68,14 +79,14 @@ public class MainApplication extends Application implements ReactApplication {
 ```
 Kotlin
 ```kotlin
-import com.marigold.sdk.Marigold
+import com.sailthru.mobile.sdk.MobileSdk
 
 class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
     ...
-     Marigold().startEngine(this, SDK_KEY) // Obtain SDK key from your Marigold app settings
+     MobileSdk().startEngine(this, SDK_KEY) // Obtain SDK key from your SailthruMobile app settings
     ...
   }
 
@@ -104,7 +115,7 @@ You will need the following things installed on your system.
 
 Run `yarn` in the project root to install the required node dependencies.
 
-Move into the `ios` folder and run `pod install --repo-update` to install React Native, Kiwi, and OCMock. Then open `MarigoldSDKReactNative.xcworkspace` in Xcode; the native Marigold SDK is resolved through Swift Package Manager for the wrapper and iOS tests. When upgrading the SDK, update the Xcode project's exact package version and resolve packages so `Package.resolved` matches `ios/.marigold-ios-version`. The test target checks both versions when it builds; you can also run `ruby ios/check-marigold-version.rb` from the repo root.
+Move into the `ios` folder and run `pod install --repo-update` to install React Native, Kiwi, and OCMock. Then open `SailthruMobileReactNative.xcworkspace` in Xcode; the native SailthruMobile SDK is resolved through Swift Package Manager for the wrapper and iOS tests. When upgrading the SDK, update the Xcode project's exact package version and resolve packages so `Package.resolved` matches `ios/.native-ios-version`. The test target checks both versions when it builds; you can also run `ruby ios/check-native-ios-version.rb` from the repo root.
 
 Open the `android` folder in Android Studio and perform a gradle sync to install the Android dependencies.
 
@@ -114,4 +125,4 @@ Run `yarn test` in the project root to run the Jest test suite.
 
 Run `Product` -> `Test` in the Xcode toolbar to run the iOS test suite.
 
-Run the `RNMarigoldModuleTest` configuration in Android Studio to run the Android test suite.
+Run the `RNMobileSdkModuleTest` configuration in Android Studio to run the Android test suite.

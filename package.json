@@ -1,11 +1,11 @@
 {
   "author": {
-    "name": "Marigold <support@sailthru.com>"
+    "name": "Sailthru <support@sailthru.com>"
   },
   "bugs": {
     "url": "https://github.com/sailthru/sailthru-mobile-react-native-sdk/issues"
   },
-  "description": "React Native wrapper for the Marigold Android and iOS SDKs",
+  "description": "React Native wrapper for the SailthruMobile Android and iOS SDKs",
   "homepage": "https://github.com/sailthru/sailthru-mobile-react-native-sdk",
   "keywords": [
     "android",
@@ -22,7 +22,7 @@
   ],
   "main": "src/index.js",
   "types": "src/index.d.ts",
-  "name": "react-native-marigold",
+  "name": "react-native-sailthru-mobile",
   "optionalDependencies": {},
   "peerDependencies": {
     "react-native": ">=0.80.0"
@@ -31,7 +31,7 @@
     "type": "git",
     "url": "git+https://github.com/sailthru/sailthru-mobile-react-native-sdk.git"
   },
-  "version": "20.0.0",
+  "version": "21.0.0",
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@babel/preset-env": "^7.25.3",
@@ -50,8 +50,8 @@
   "files": [
     "/src",
     "/ios/RN*",
-    "/ios/.marigold-ios-version",
-    "/react-native-marigold.podspec",
+    "/ios/.native-ios-version",
+    "/react-native-sailthru-mobile.podspec",
     "/android/src/main",
     "/android/build.gradle",
     "/android/gradle.properties",
@@ -62,11 +62,11 @@
   },
   "license": "MIT",
   "codegenConfig": {
-    "name": "ReactNativeMarigoldSpec",
+    "name": "ReactNativeMobileSdkSpec",
     "type": "modules",
     "jsSrcsDir": "src",
     "android": {
-      "javaPackageName": "com.marigold.rnsdk"
+      "javaPackageName": "com.sailthru.mobile.rnsdk"
     }
   }
 }

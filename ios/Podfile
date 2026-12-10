@@ -9,7 +9,7 @@ require Pod::Executable.execute_command('node', ['-p',
 platform :ios, '17.6'
 prepare_react_native_project!
 
-target "MarigoldSDKReactNative" do
+target "SailthruMobileReactNative" do
   use_frameworks! :linkage => :dynamic
   config = use_native_modules!
   use_react_native!(
@@ -17,7 +17,7 @@ target "MarigoldSDKReactNative" do
     :hermes_enabled => true
   )
 
-  target "MarigoldSDKReactNativeTests" do
+  target "SailthruMobileReactNativeTests" do
     # Pods for testing
     pod "Kiwi", "2.4.0"
     pod "OCMock", "3.1.2"
