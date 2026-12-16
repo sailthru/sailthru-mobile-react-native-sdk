@@ -2,7 +2,7 @@ import com.android.Version
 
 buildscript {
     // Buildscript is evaluated before everything else so we can't use getExtOrDefault
-    def kotlin_version = rootProject.ext.has("kotlinVersion") ? rootProject.ext.get("kotlinVersion") : project.properties["MarigoldRNSDK_kotlinVersion"]
+    def kotlin_version = rootProject.ext.has("kotlinVersion") ? rootProject.ext.get("kotlinVersion") : project.properties["SailthruMobileRNSDK_kotlinVersion"]
 
     repositories {
         google()
@@ -25,7 +25,7 @@ if (Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0].toInteger() < 9) {
 }
 
 def getExtOrIntegerDefault(name) {
-    return rootProject.ext.has(name) ? rootProject.ext.get(name) : (project.properties["MarigoldRNSDK_" + name]).toInteger()
+    return rootProject.ext.has(name) ? rootProject.ext.get(name) : (project.properties["SailthruMobileRNSDK_" + name]).toInteger()
 }
 
 static def supportsNamespace() {
@@ -40,7 +40,7 @@ static def supportsNamespace() {
 
 android {
     if (supportsNamespace()) {
-        namespace "com.marigold.rnsdk"
+        namespace "com.sailthru.mobile.rnsdk"
     }
 
     compileSdkVersion getExtOrIntegerDefault("compileSdkVersion")
@@ -82,7 +82,7 @@ repositories {
 dependencies {
     //noinspection GradleDynamicVersion
     api "com.facebook.react:react-android:+"
-    api "com.marigold.sdk:marigold:28.0.0"
+    api "com.sailthru.mobile.sdk:sailthru-mobile:29.0.0"
 
     testImplementation 'org.mockito.kotlin:mockito-kotlin:6.4.0'
     testImplementation 'junit:junit:4.13.2'
@@ -92,6 +92,6 @@ dependencies {
 
 react {
     jsRootDir = file("../src/")
-    libraryName = "react-native-marigold"
-    codegenJavaPackageName = "com.marigold.rnsdk"
+    libraryName = "ReactNativeMobileSdkSpec"
+    codegenJavaPackageName = "com.sailthru.mobile.rnsdk"
 }

@@ -1,10 +1,10 @@
 // import type {EventEmitter} from 'react-native/Libraries/Types/CodegenTypes';
 
-declare module 'react-native-marigold' {
-  export interface MarigoldStatic {
+declare module 'react-native-sailthru-mobile' {
+  export interface MobileSdkStatic {
     /**
-     * Forward a location to the Marigold Mobile platform. This method can be used when you're already tracking location in your app
-     * and you just want to forward your existing calls to the Marigold mobile SDK.
+     * Forward a location to the SailthruMobile platform. This method can be used when you're already tracking location in your app
+     * and you just want to forward your existing calls to the SailthruMobile SDK.
      * @param lat Latitude to send
      * @param lon Longitude to send
      */
@@ -32,7 +32,7 @@ declare module 'react-native-marigold' {
      */
     registerForPushNotifications(): void;
     /**
-     * Sync the current statee of the notification display settings with the Marigold mobile platform.
+     * Sync the current statee of the notification display settings with the SailthruMobile platform.
      */
     syncNotificationSettings(): void;
     /**
@@ -144,8 +144,8 @@ declare module 'react-native-marigold' {
      * Enable asynchronous decisions separately for popups and full-screen details.
      * Subscribe to `onPresentationRequest` before enabling either callback.
      * To route Android system notification taps through React Native, apply
-     * `com.marigold.rnsdk.withHostFirstMessageDetail` to your Android
-     * `NotificationConfig` after starting Marigold, passing your React Activity class.
+     * `com.sailthru.mobile.rnsdk.withHostFirstMessageDetail` to your Android
+     * `NotificationConfig` after starting SailthruMobile, passing your React Activity class.
      * If that Activity overrides `onNewIntent`, call `super.onNewIntent(intent)`.
      * Call this method once the host can present detail, even if both flags are false
      * and the SDK renders the UI.
@@ -203,12 +203,12 @@ declare module 'react-native-marigold' {
     export type MessageImpressionType = { StreamView: 1, DetailView: 2, InAppView: 0 };
   }
 
-  export interface EngageBySailthruStatic {
+  export interface SailthruStatic {
     /**
      * Asyncronously set a collection of attributes on the device.
      * @param attributeMap The attributes to set.
      */
-    setAttributes(attributeMap: EngageBySailthruStatic.AttributeMap): Promise<null>;
+    setAttributes(attributeMap: SailthruStatic.AttributeMap): Promise<null>;
     /**
      * Asyncronously remove an attribute value for a given key.
      * @param key The string value of the key.
@@ -271,20 +271,20 @@ declare module 'react-native-marigold' {
      * Asyncronously log a purchase with Sailthru platform. This can be used for mobile purchase attribution.
      * @param purchase The purchase to log with the platform.
      */
-    logPurchase(purchase: EngageBySailthruStatic.Purchase): Promise<null>;
+    logPurchase(purchase: SailthruStatic.Purchase): Promise<null>;
     /**
      * Asyncronously log a cart abandonment with the Sailthru platform. Use this to initiate cart abandoned flows.
      * @param purchase The abandoned purchase to log with the platform.
      */
-    logAbandonedCart(purchase: EngageBySailthruStatic.Purchase): Promise<null>;
+    logAbandonedCart(purchase: SailthruStatic.Purchase): Promise<null>;
 
-    AttributeMap: EngageBySailthruStatic.AttributeMap
-    PurchaseAdjustment: EngageBySailthruStatic.PurchaseAdjustment
-    PurchaseItem: EngageBySailthruStatic.PurchaseItem
-    Purchase: EngageBySailthruStatic.Purchase
+    AttributeMap: SailthruStatic.AttributeMap
+    PurchaseAdjustment: SailthruStatic.PurchaseAdjustment
+    PurchaseItem: SailthruStatic.PurchaseItem
+    Purchase: SailthruStatic.Purchase
   }
 
-  export namespace EngageBySailthruStatic {
+  export namespace SailthruStatic {
     export interface AttributeMap {
         new(): AttributeMap;
         /**
@@ -476,21 +476,21 @@ declare module 'react-native-marigold' {
 
   export interface CheetahStatic {
     /**
-     * Log a registration event with Marigold. This is used to log users signing in and out of the app.
+     * Log a registration event with SailthruMobile. This is used to log users signing in and out of the app.
      * Pass the ID you wish to use for the sign-in or null for a sign-out.
      * @param userId The ID of the user signing in, or null for sign-out.
      */
     logRegistrationEvent(userId: string | null): Promise<null>;
   }
   
-  export const Marigold: MarigoldStatic
-  export type Marigold = MarigoldStatic
+  export const MobileSdk: MobileSdkStatic
+  export type MobileSdk = MobileSdkStatic
 
   export const MessageStream: MessageStreamStatic
   export type MessageStream = MessageStreamStatic
 
-  export const EngageBySailthru: EngageBySailthruStatic
-  export type EngageBySailthru = EngageBySailthruStatic
+  export const Sailthru: SailthruStatic
+  export type Sailthru = SailthruStatic
 
   export const Cheetah: CheetahStatic
   export type Cheetah = CheetahStatic

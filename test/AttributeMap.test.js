@@ -1,9 +1,9 @@
-import { EngageBySailthru } from "../src/index";
+import { Sailthru } from "../src/index";
 
 describe("AttributeMap", () => {
   var attributeMap;
   beforeEach(() => {
-    attributeMap = new EngageBySailthru.AttributeMap();
+    attributeMap = new Sailthru.AttributeMap();
   });
 
   describe("when created", () => {

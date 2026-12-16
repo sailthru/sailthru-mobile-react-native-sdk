@@ -12,7 +12,7 @@ import {
   View
 } from 'react-native';
 
-const { Marigold, EngageBySailthru, MessageStream } = require('react-native-marigold');
+const { MobileSdk, Sailthru, MessageStream } = require('react-native-sailthru-mobile');
 var SDK_KEY = ''; // Put your SDK key in here.
 MessageStream.useDefaultInAppNotification(false); // Handle in-app notifications with JS UI
 
@@ -44,7 +44,7 @@ function ReactNativeSampleApp() {
       console.log(e);
     });
 
-    var attrMap = new EngageBySailthru.AttributeMap();
+    var attrMap = new Sailthru.AttributeMap();
     attrMap.setString("string_key", "This is the string value");
     attrMap.setStringArray("strings_key", ["This is first value", "This is the second value"]);
     attrMap.setDate("date_key", new Date());
@@ -55,18 +55,18 @@ function ReactNativeSampleApp() {
     attrMap.setIntegerArray("integers_key", [1, 2, 3, 4]);
     attrMap.setBoolean("boolean_key", true);
 
-    EngageBySailthru.setAttributes(attrMap).catch(e => {
+    Sailthru.setAttributes(attrMap).catch(e => {
       console.log(e);
     });
 
-    Marigold.updateLocation(-41.292178, 174.777535); //Marigold Wellington.
+    MobileSdk.updateLocation(-41.292178, 174.777535);
 
-    EngageBySailthru.logEvent("This is my event");
+    Sailthru.logEvent("This is my event");
 
     var eventVars = {
       "varKey" : "varValue"
     };
-    EngageBySailthru.logEvent("this is my event with vars", eventVars);
+    Sailthru.logEvent("this is my event with vars", eventVars);
 
     MessageStream.getUnreadCount().then(function(count) {
       console.log(count);
@@ -74,19 +74,19 @@ function ReactNativeSampleApp() {
       console.log(e);
     });
 
-    Marigold.getDeviceID().then(function(id) {
+    MobileSdk.getDeviceID().then(function(id) {
       console.log(id);
     }, function(e){
       console.log(e);
     });
 
-    EngageBySailthru.setUserId("person").then(result => {
+    Sailthru.setUserId("person").then(result => {
       console.log("Set User ID Success");
     }, e => {
       console.log(e);
     });
 
-    EngageBySailthru.setUserEmail("person@domain.com").then(result => {
+    Sailthru.setUserEmail("person@domain.com").then(result => {
       console.log("Set User Email Success");
     }, e => {
       console.log(e);
@@ -96,29 +96,29 @@ function ReactNativeSampleApp() {
       "string_key" : "string_value",
       "boolean_key" : true
     };
-    EngageBySailthru.setProfileVars(profileVars).then(result => {
+    Sailthru.setProfileVars(profileVars).then(result => {
       console.log("Set Profile Vars Success");
     }).catch(e => {
       console.log(e);
     });
 
-    EngageBySailthru.getProfileVars().then(profileVars => {
+    Sailthru.getProfileVars().then(profileVars => {
       console.log(profileVars);
     }).catch(e => {
       console.log(e);
     });
 
-  var purchaseItem1 = new EngageBySailthru.PurchaseItem(1, "title", 1234, "2345", "https://www.example.com/item1");
-  var purchaseItem2 = new EngageBySailthru.PurchaseItem(3, "other item", 1534, "2346", "https://www.example.com/item2");
+  var purchaseItem1 = new Sailthru.PurchaseItem(1, "title", 1234, "2345", "https://www.example.com/item1");
+  var purchaseItem2 = new Sailthru.PurchaseItem(3, "other item", 1534, "2346", "https://www.example.com/item2");
   var purchaseItems = [ purchaseItem1, purchaseItem2 ];
-  var purchase = new EngageBySailthru.Purchase(purchaseItems);
-  EngageBySailthru.logPurchase(purchase).then(result => {
+  var purchase = new Sailthru.Purchase(purchaseItems);
+  Sailthru.logPurchase(purchase).then(result => {
     console.log("Purchase Log Success");
   }).catch(e => {
     console.log(e);
   });
 
-  EngageBySailthru.logAbandonedCart(purchase).then(result => {
+  Sailthru.logAbandonedCart(purchase).then(result => {
     console.log("Abandoned Cart Log Success");
   }).catch(e => {
     console.log(e);
@@ -127,7 +127,7 @@ function ReactNativeSampleApp() {
   return (
     <View style={styles.container}>
       <Text style={styles.welcome}>
-        Marigold React Native Test App
+        SailthruMobile React Native Test App
       </Text>
       <Text style={styles.instructions}>
         To get started, edit index.android.js

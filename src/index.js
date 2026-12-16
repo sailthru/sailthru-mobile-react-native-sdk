@@ -1,12 +1,12 @@
-const RNMarigold = require("./NativeRNMarigold").default;
+const RNMobileSdk = require("./NativeRNMobileSdk").default;
 const RNMessageStream = require("./NativeRNMessageStream").default;
-const RNEngageBySailthru = require("./NativeRNEngageBySailthru").default;
+const RNSailthru = require("./NativeRNSailthru").default;
 const RNCheetah = require("./NativeRNCheetah").default;
 
 /**
  * A map for submitting collections of attributes to the SDK.
  */
-RNEngageBySailthru.AttributeMap = function() {
+RNSailthru.AttributeMap = function() {
   this.MergeRules = {Update: 0, Replace: 1}
 
   this.mergeRule = this.MergeRules.Update;
@@ -147,7 +147,7 @@ RNMessageStream.MessageImpressionType = {StreamView: 1, DetailView: 2, InAppView
  * @param {string} ID The ID you have set for the item.
  * @param {string} url The url for the item.
  */
-RNEngageBySailthru.PurchaseItem = function(quantity, title, price, id, url) {
+RNSailthru.PurchaseItem = function(quantity, title, price, id, url) {
   if (typeof quantity === 'number' && isFinite(quantity) && Math.floor(quantity) === quantity) {
     this.qty = quantity;
   } else {
@@ -248,7 +248,7 @@ RNEngageBySailthru.PurchaseItem = function(quantity, title, price, id, url) {
  * @param {string} title The name/title of the adjustment.
  * @param {int} price The price of the adjustment in cents (e.g. $10.99 is 1099, -$23.45 is -2345).
  */
-RNEngageBySailthru.PurchaseAdjustment = function(title, price) {
+RNSailthru.PurchaseAdjustment = function(title, price) {
   if (typeof title === 'string') {
     this.title = title;
   } else {
@@ -264,9 +264,9 @@ RNEngageBySailthru.PurchaseAdjustment = function(title, price) {
 
 /**
  * Creates a Purchase object with the required field.
- * @param {Array} purchaseItems an array of {RNEngageBySailthru.PurchaseItem} objects.
+ * @param {Array} purchaseItems an array of {RNSailthru.PurchaseItem} objects.
  */
-RNEngageBySailthru.Purchase = function(purchaseItems) {
+RNSailthru.Purchase = function(purchaseItems) {
   if (!Array.isArray(purchaseItems)) {
     throw new TypeError(purchaseItems + ' is not an array');
     return;
@@ -305,7 +305,7 @@ RNEngageBySailthru.Purchase = function(purchaseItems) {
 
   /**
    * Set the message ID associated with the purchase. This is required to have revenue data matched
-   * to email sends in Marigold. Pass the identifying message_id of the email the user is coming from;
+   * to email sends in Sailthru. Pass the identifying message_id of the email the user is coming from;
    * this will be the value stored in the sailthru_bid cookie for your domain. The message attribution
    * will be displayed in your Campaign Summary, Transactional Report, Purchase Log, and in Lifecycle
    * Optimizer Metrics.
@@ -333,7 +333,7 @@ RNEngageBySailthru.Purchase = function(purchaseItems) {
    * credits – Amount of order covered by account credit
    * tip – Any gratuity added to purchase
    * If you are using Retention Analytics, these keys or similar custom keys are highly recommended.
-   * @param {Array} purchaseAdjustments an array of {Marigold.PurchaseAdjustment} objects.
+   * @param {Array} purchaseAdjustments an array of {Sailthru.PurchaseAdjustment} objects.
    */
   this.setPurchaseAdjustments = function(purchaseAdjustments) {
     if (!Array.isArray(purchaseAdjustments)) {
@@ -356,8 +356,8 @@ RNEngageBySailthru.Purchase = function(purchaseItems) {
 }
 
 module.exports = {
-  Marigold: RNMarigold,
-  EngageBySailthru: RNEngageBySailthru,
+  MobileSdk: RNMobileSdk,
+  Sailthru: RNSailthru,
   MessageStream: RNMessageStream,
   Cheetah: RNCheetah
 };

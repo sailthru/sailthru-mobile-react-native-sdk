@@ -1,15 +1,15 @@
 
 #import "RNCheetah.h"
-#import <Marigold/Marigold.h>
+#import <SailthruMobile/SailthruMobile.h>
 
 @implementation RNCheetah
 
 // Automatically export module as RNCheetah
 RCT_EXPORT_MODULE();
 
-- (MARCheetah *)cheetahWithRejecter:(RCTPromiseRejectBlock)reject {
+- (STMCheetah *)cheetahWithRejecter:(RCTPromiseRejectBlock)reject {
     NSError *error;
-    MARCheetah *cheetah = [[MARCheetah alloc] initWithError:&error];
+    STMCheetah *cheetah = [[STMCheetah alloc] initWithError:&error];
     if (error) {
         [RNCheetah rejectPromise:reject withError:error];
         return nil;

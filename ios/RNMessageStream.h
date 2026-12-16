@@ -1,7 +1,7 @@
 #import <React/RCTEventEmitter.h>
-#import <Marigold/Marigold.h>
-#import <ReactNativeMarigoldSpec/ReactNativeMarigoldSpec.h>
-@interface RNMessageStream : NativeRNMessageStreamSpecBase <NativeRNMessageStreamSpec, MARMessageStreamDelegate>
+#import <SailthruMobile/SailthruMobile.h>
+#import <ReactNativeMobileSdkSpec/ReactNativeMobileSdkSpec.h>
+@interface RNMessageStream : NativeRNMessageStreamSpecBase <NativeRNMessageStreamSpec, STMMessageStreamDelegate>
 
 @property (nonatomic, strong) dispatch_semaphore_t eventSemaphore;
 @property (nonatomic, assign) BOOL defaultInAppNotification;
